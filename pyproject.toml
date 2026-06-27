@@ -1,0 +1,28 @@
+[project]
+name = "mcpify-cli"
+version = "0.1.0"
+description = "Turn any OpenAPI/REST API into an MCP server in one command."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Amanpreet Singh" }]
+keywords = ["mcp", "openapi", "rest", "claude", "ai-agents", "model-context-protocol"]
+dependencies = [
+    "mcp>=1.2.0",
+    "httpx>=0.27",
+    "pyyaml>=6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Amanbig/mcpify"
+Issues = "https://github.com/Amanbig/mcpify/issues"
+
+[project.scripts]
+mcpify = "mcpify.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcpify"]
